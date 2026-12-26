@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "redisvet"
+version = "0.1.0"
+description = "Static review of redis.conf and Redis ACL files: open binds, missing passwords, broad ACL users and dangerous commands."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "skycat-jing" }]
+keywords = ["redis", "acl", "security", "redis.conf", "static-analysis"]
+classifiers = [
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+    "Topic :: Database",
+]
+dependencies = []
+
+[project.scripts]
+redisvet = "redisvet.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+redisvet = ["py.typed"]

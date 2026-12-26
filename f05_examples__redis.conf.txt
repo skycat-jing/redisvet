@@ -1,0 +1,17 @@
+# redis.conf example with the usual problems
+bind 0.0.0.0
+port 6379
+protected-mode no
+# no requirepass at all
+logfile ""
+replica-read-only no
+unixsocketperm 777
+enable-debug-command yes
+
+# ACL users
+user default on nopass ~* &* +@all
+user app on >app-dummy-password ~* &* +@all
+user readonly on #fc04565c4ef1dbf8c81305a9f387d9ef2bb3cfe8b637498c47bab5f10e8b49f5 ~app:* +get +set
+user admin on #8320662be9854ec92da995be471c3a7ae8a092fc919a8806dfa861ba8ee44889 ~* +@all
+user admin on #8320662be9854ec92da995be471c3a7ae8a092fc919a8806dfa861ba8ee44889 ~app:* +get
+user worker on >short1 ~jobs:* +@read +@write +config +flushall

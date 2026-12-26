@@ -1,0 +1,11 @@
+# redis.conf example that follows the checklist
+bind 127.0.0.1 ::1
+port 6379
+protected-mode yes
+requirepass 9f3c1e7a5b2d4c6e8f0a1b3c5d7e9f2a
+logfile /var/log/redis/redis-server.log
+replica-read-only yes
+unixsocketperm 700
+
+user default off
+user app on #65400cc58b537bfc39fd16ba2eb84ac9452d340c79a6840a54e77874eb1a4895 ~app:* &app:* +@read +@write
